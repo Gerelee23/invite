@@ -7,102 +7,100 @@
 
 <style>
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
 body{
-    font-family:'Segoe UI',sans-serif;
-    min-height:100vh;
-    padding:20px;
-    background:linear-gradient(135deg,#0f172a,#1e293b);
-    display:flex;
-    justify-content:center;
-    align-items:center;
+  font-family:'Segoe UI',sans-serif;
+  min-height:100vh;
+  padding:20px;
+  background:linear-gradient(135deg,#0f172a,#1e293b);
+  display:flex;
+  justify-content:center;
+  align-items:center;
 }
 
 .card{
-    width:100%;
-    max-width:700px;
-    background:white;
-    border-radius:25px;
-    padding:40px;
-    text-align:center;
-    box-shadow:0 15px 40px rgba(0,0,0,.3);
+  width:100%;
+  max-width:700px;
+  background:white;
+  border-radius:25px;
+  padding:40px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,.3);
 }
 
 h2{
-    color:#d4a017;
-    line-height:1.7;
-    margin-bottom:25px;
-    font-size:32px;
+  color:#d4a017;
+  line-height:1.7;
+  margin-bottom:25px;
+  font-size:32px;
 }
 
 .info{
-    background:#f7f7f7;
-    border-radius:20px;
-    padding:25px;
-    margin:25px 0;
-    line-height:2;
-    font-size:20px;
+  background:#f7f7f7;
+  border-radius:20px;
+  padding:25px;
+  margin:25px 0;
+  line-height:2;
+  font-size:20px;
 }
 
 .message{
-    font-size:22px;
-    line-height:1.8;
-    margin-top:20px;
+  font-size:22px;
+  line-height:1.8;
+  margin-top:20px;
 }
 
 .question{
-    margin-top:30px;
-    font-size:34px;
-    font-weight:bold;
+  margin-top:30px;
+  font-size:34px;
+  font-weight:bold;
 }
 
 .buttons{
-    margin-top:30px;
-    display:flex;
-    justify-content:center;
-    gap:15px;
+  margin-top:30px;
+  display:flex;
+  justify-content:center;
+  gap:15px;
 }
 
 button{
-    border:none;
-    border-radius:12px;
-    padding:15px 30px;
-    font-size:20px;
-    cursor:pointer;
-    font-weight:bold;
+  border:none;
+  border-radius:12px;
+  padding:15px 30px;
+  font-size:20px;
+  cursor:pointer;
+  font-weight:bold;
 }
 
 #yes{
-    background:#28a745;
-    color:white;
-}
-
-#yes:hover{
-    background:#218838;
+  background:#28a745;
+  color:white;
 }
 
 #no{
-    background:#dc3545;
-    color:white;
+  background:#dc3545;
+  color:white;
 }
 
 @media(max-width:600px){
-    h2{
-        font-size:24px;
-    }
 
-    .question{
-        font-size:26px;
-    }
+  h2{
+    font-size:24px;
+  }
 
-    .buttons{
-        flex-direction:column;
-        align-items:center;
-    }
+  .question{
+    font-size:26px;
+  }
+
+  .buttons{
+    flex-direction:column;
+    align-items:center;
+  }
+
 }
 </style>
 </head>
@@ -137,12 +135,15 @@ button{
 </div>
 
 <script>
+
+// URL-ээс нэр авах
 const params = new URLSearchParams(window.location.search);
-const name = params.get("name") || "";
+const name = params.get("name") || "Хүндэт зочин";
 
 document.getElementById("personName").textContent = name;
 
-document.getElementById("yes").addEventListener("click", function() {
+// Тийм товч
+document.getElementById("yes").addEventListener("click", function(){
 
 document.body.innerHTML = `
 <div style="
@@ -151,7 +152,7 @@ display:flex;
 justify-content:center;
 align-items:center;
 background:linear-gradient(135deg,#0f172a,#1e293b);
-font-family:Segoe UI,sans-serif;
+font-family:'Segoe UI',sans-serif;
 padding:20px;
 ">
 
@@ -161,6 +162,7 @@ padding:50px;
 border-radius:25px;
 text-align:center;
 max-width:700px;
+width:100%;
 box-shadow:0 15px 40px rgba(0,0,0,.3);
 ">
 
@@ -196,19 +198,25 @@ color:#d4a017;
 
 });
 
+// Үгүй товч зугтах
 const noBtn = document.getElementById("no");
 
-function moveButton() {
-    const maxX = window.innerWidth - 180;
-    const maxY = window.innerHeight - 100;
+function moveButton(){
 
-    noBtn.style.position = "fixed";
-    noBtn.style.left = Math.random() * maxX + "px";
-    noBtn.style.top = Math.random() * maxY + "px";
+const maxX = window.innerWidth - 200;
+const maxY = window.innerHeight - 100;
+
+noBtn.style.position = "fixed";
+noBtn.style.left = Math.random() * maxX + "px";
+noBtn.style.top = Math.random() * maxY + "px";
+
 }
 
+noBtn.addEventListener("mouseenter", moveButton);
 noBtn.addEventListener("mouseover", moveButton);
 noBtn.addEventListener("touchstart", moveButton);
+noBtn.addEventListener("click", moveButton);
+
 </script>
 
 </body>
